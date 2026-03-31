@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisarga | Portfolio</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#fffdf7;
+  color:#222;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+header h1{
+  color:#f4b400;
+}
+
+nav a{
+  margin-left:25px;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+nav a:hover{
+  color:#f4b400;
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:60px;
+  padding:80px 20px;
+  flex-wrap:wrap;
+}
+
+.hero img{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  border:6px solid #f4b400;
+}
+
+.hero-text{
+  max-width:500px;
+}
+
+.hero-text h2{
+  font-size:2.5rem;
+  color:#f4b400;
+  margin-bottom:10px;
+}
+
+/* SECTIONS */
+section{
+  padding:70px 50px;
+}
+
+.section-title{
+  text-align:center;
+  color:#f4b400;
+  margin-bottom:40px;
+  font-size:2rem;
+}
+
+/* CARDS */
+.skills, .cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:20px;
+}
+
+.tag, .card{
+  background:#fff;
+  padding:18px;
+  text-align:center;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  transition:.3s;
+}
+
+.tag:hover, .card:hover{
+  background:#f4b400;
+  color:#fff;
+  transform:translateY(-6px);
+}
+
+/* CONTACT */
+.contact form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  max-width:420px;
+  margin:auto;
+}
+
+input, textarea{
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+button{
+  padding:12px;
+  background:#f4b400;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#fff;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Nisarga</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<img src="nisagrga.jfif.jpeg" alt="profile">
+<div class="hero-text">
+<h2>Hello!! I'm Nisarga</h2>
+<p>
+Hello, my name is Nisarga and I am a Web Developer. I am passionate about building modern and responsive websites and continuously improving my skills.
+</p>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="card">
+<p>I am a dedicated web developer focused on both frontend and backend development.</p>
+</div>
+</section>
+
+<section id="skills">
+<h2 class="section-title">Skills</h2>
+<div class="skills">
+<div class="tag">C++</div>
+<div class="tag">Java</div>
+<div class="tag">JavaScript</div>
+<div class="tag">HTML</div>
+<div class="tag">CSS</div>
+<div class="tag">React</div>
+<div class="tag">Node.js</div>
+<div class="tag">Python</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+<div class="cards">
+<div class="card">Portfolio Website</div>
+<div class="card">E-Commerce Website</div>
+<div class="card">Task Manager App</div>
+</div>
+</section>
+
+<section id="education">
+<h2 class="section-title">Education</h2>
+<div class="cards">
+<div class="card">MCA</div>
+<div class="card">BCA</div>
+</div>
+</section>
+
+<!-- ✅ CORRECT CONTACT SECTION -->
+
+<section id="contact" class="contact">
+<h2 class="section-title">Contact Me</h2>
+
+<form id="contactForm" 
+action="https://script.google.com/macros/s/AKfycbxNssqCeoAGhZ0kHfXcqGterVoLlHUFhkjwx5AvfPTcUYTeEnjsmATg1h5JX0VoOP4kbQ/exec" 
+method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+<p id="status" style="text-align:center; margin-top:10px;"></p>
+</section>
+
+<footer>
+<p>© 2026 Nisarga Portfolio</p>
+</footer>
+
+<script>
+const form = document.getElementById("contactForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = new FormData(form);
+
+  fetch(form.action,{
+    method:"POST",
+    body:data,
+    mode:"no-cors"
+  })
+  .then(()=>{
+    status.innerText = "Message sent successfully!";
+    form.reset();
+  })
+  .catch(()=>{
+    status.innerText = "Error sending message!";
+  });
+});
+</script>
+
+</body>
+</html>
+
+
